@@ -15,16 +15,31 @@
         }
 
         body {
-            background-color: #fcf9f5; /* Fondo nácar */
-            color: #4a4a4a;
-            font-family: 'Playfair Display', Georgia, serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            overflow: hidden;
-            text-align: center;
-        }
+    /* Mantiene el color nácar mientras carga la imagen */
+    background-color: #fcf9f5; 
+    
+    /* Cambia .jpg por la extensión real de tu archivo (.png, .webp, etc.) */
+    
+    background-image: linear-gradient(rgba(252, 249, 245, 0.7), rgba(252, 249, 245, 0.7)), url('ilove.jpg');
+    
+    /* Hace que la foto cubra toda la pantalla sin deformarse */
+    background-size: contain;
+    
+    /* Centra la imagen en la pantalla */
+    background-position: center; 
+    
+    /* Evita que la imagen se repita como mosaico */
+    background-repeat: no-repeat; 
+
+    color: #4a4a4a;
+    font-family: 'Playfair Display', Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+}
 
         .welcome-container {
             display: flex;
@@ -55,7 +70,7 @@
             padding: 0 15px;
         }
 
-        .heart-button {
+        .gift-button {
             background: none;
             border: none;
             cursor: pointer;
@@ -65,15 +80,24 @@
             margin-bottom: 20px;
         }
 
-        .heart-button:active {
-            transform: scale(0.95);
+        .gift-button:active {
+            transform: scale(0.92);
         }
 
-        .heart {
-            font-size: 4rem;
-            color: #e06d78;
-            animation: latido 1.5s infinite;
-            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));
+        .gift {
+            font-size: 4.5rem;
+            display: inline-block;
+            animation: temblorRegalo 2s infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+        }
+
+        @keyframes temblorRegalo {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            15% { transform: rotate(-6deg) scale(1.05); }
+            30% { transform: rotate(6deg) scale(1.05); }
+            45% { transform: rotate(-4deg) scale(1.05); }
+            60% { transform: rotate(4deg) scale(1.05); }
+            75% { transform: rotate(0deg) scale(1); }
         }
 
         @keyframes latido {
@@ -124,7 +148,18 @@
             animation: fadeIn 1s forwards;
             margin-top: 30px;
         }
-
+.welcome-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    width: 90%;
+    max-width: 400px;
+    background-color: rgba(252, 249, 245, 0.85); /* Fondo nácar semitransparente */
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -134,12 +169,12 @@
 <body>
 
     <div class="welcome-container" id="welcomeSection">
-        <h1 class="name">Giselle</h1>
+        <h1 class="name">Alba</h1>
 
-        <p class="instruction" id="textoInstruccion">Toca el corazón para descubrir algo especial...</p>
+        <p class="instruction" id="textoInstruccion">Toca el regalo para descubrir algo especial...</p>
 
-        <button class="heart-button" id="heartBtn" onclick="incrementarProgreso()">
-            <div class="heart">❤️</div>
+        <button class="gift-button" id="giftBtn" onclick="incrementarProgreso()">
+            <div class="gift">🎁</div>
         </button>
 
         <!-- Área conjunta de la barra y el número -->
@@ -151,19 +186,18 @@
         </div>
 
         <p class="unlocked-message" id="finalMessage">
-            ¡Desbloqueado! ❤️<br>Desliza hacia abajo...
+            ¡Regalo abierto! 🎁<br>Desliza hacia abajo...
         </p>
-    </div>
 
     <script>
         let progreso = 0;
         
         const frases = [
-            { hasta: 15, texto: "Toca el corazón..." },
-            { hasta: 40, texto: "Sigue un poco más, vas por buen camino ✨" },
-            { hasta: 70, texto: "Casi llegamos, cada toque cuenta..." },
-            { hasta: 99, texto: "¡Ya casi está! Unos toques más y se abre la magia..." },
-            { hasta: 100, texto: "¡100%! Prepárate ❤️" }
+            { hasta: 15, texto: "Toca el regalo..." },
+            { hasta: 40, texto: "Se está aflojando el lazo, sigue así ✨" },
+            { hasta: 70, texto: "¡Ya casi se abre la caja! Un poco más..." },
+            { hasta: 99, texto: "¡Último empujón para ver qué hay dentro! 🎁" },
+            { hasta: 100, texto: "¡100%! Abriendo tu sorpresa..." }
         ];
 
         function incrementarProgreso() {

@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestros Momentos</title>
-    <!-- Fuente clásica Playfair Display -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <title>Feliz Cumple Alba!</title>
+    <!-- Fuente juvenil redondeada estilo juego -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -15,9 +15,15 @@
         }
 
         body {
-            background-color: #fcf9f5; /* Fondo nácar */
+            background-color: #fcf5f7;
+            background-image: url('fondo.jpeg'); /* Ajusta la ruta si está en img/ */
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
             color: #4a4a4a;
-            font-family: 'Playfair Display', Georgia, serif;
+            font-family: 'Fredoka', 'Trebuchet MS', sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -26,6 +32,12 @@
             padding: 30px 20px;
             text-align: center;
             position: relative;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
         }
 
         /* --- BARRA FLOTANTE DE MÚSICA --- */
@@ -43,7 +55,7 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
             z-index: 1000;
             transition: all 0.3s ease;
-            font-size: 0.85s;
+            font-size: 0.85rem;
             font-style: italic;
             color: #6b421c;
         }
@@ -60,7 +72,7 @@
             width: 100%;
             max-width: 380px;
             z-index: 2;
-            margin-top: 30px; /* Espacio para que la barra de música no tape el contenido */
+            margin-top: 30px;
         }
 
         /* --- TEXTOS SUPERIORES --- */
@@ -71,7 +83,6 @@
         .main-phrase {
             font-size: 1.35rem;
             font-weight: 600;
-            font-style: 'Playfair Display', Georgia, serif;
             color: #8c5a45;
             margin-bottom: 8px;
             line-height: 1.4;
@@ -110,10 +121,10 @@
             gap: 10px;
             width: 100%;
             border-radius: 2px;
-            scrollbar-width: none; /* Firefox */
+            scrollbar-width: none;
         }
         .carousel::-webkit-scrollbar {
-            display: none; /* Chrome, Safari */
+            display: none;
         }
 
         .carousel-slide {
@@ -126,6 +137,14 @@
             align-items: center;
             overflow: hidden;
             border-radius: 2px;
+        }
+
+        .carousel-slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: inherit;
         }
 
         .carousel-slide img {
@@ -190,22 +209,22 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 20px; 
+            gap: 20px;
             font-size: 2rem;
             width: 100%;
             position: relative;
         }
 
-        .glass-left, .glass-right {
+        .cake-left, .party-right {
             display: inline-block;
             transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
-        .final-closing.animate .glass-left {
+        .final-closing.animate .cake-left {
             transform: translateX(25px) rotate(-10deg);
         }
 
-        .final-closing.animate .glass-right {
+        .final-closing.animate .party-right {
             transform: translateX(-25px) rotate(10deg);
         }
 
@@ -381,7 +400,7 @@
         /* --- MARCO DE MADERA PARA FOTO 7 --- */
         .wooden-frame-container {
             width: 100%;
-            max-width: 310px;
+            max-width: 340px;
             background-color: #ffffff;
             padding: 16px 16px 20px 16px;
             border-radius: 4px;
@@ -390,116 +409,87 @@
             margin: 20px 0;
             display: none;
             opacity: 0;
-            transform: scale(0.95);
             transition: all 0.6s ease;
         }
 
         .wooden-frame-container.visible {
             display: block;
             opacity: 1;
-            transform: scale(1) rotate(1deg);
+            transform: rotate(1deg);
         }
 
-        .wooden-frame-container:hover {
+        .wooden-frame-container.visible:hover {
             transform: rotate(0deg);
         }
 
         .wooden-border {
-            border: 8px solid #8B5A2B;
-            border-image: linear-gradient(135deg, #a06532, #6b421c) 1;
-            padding: 6px;
+            width: 100%;
+            margin: 0 auto 12px auto;
+            padding: 10px;
             background-color: #f0eae1;
-            aspect-ratio: 4 / 5;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            border-radius: 2px;
+            border: 8px solid #8c5a45;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            height: auto;
+            aspect-ratio: auto;
         }
 
         .wooden-border img {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+            object-fit: contain;
+            cursor: zoom-in;
+            transition: transform 0.2s ease;
+        }
+
+        .wooden-border img:hover {
+            transform: scale(1.02);
         }
 
         .wooden-caption {
-            margin-top: 12px;
-            font-size: 0.9rem;
-            font-style: italic;
-            color: #6b421c;
-            letter-spacing: 1px;
-        }
-
-        .extra-final-message-container {
-            margin-top: 10px;
-            margin-bottom: 25px;
-            opacity: 0;
-            transform: translateY(10px);
-            transition: all 0.8s ease 0.6s;
-            display: none;
-        }
-
-        .extra-final-message-container.visible {
-            display: block;
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .extra-final-message {
-            font-size: 1.05rem;
-            font-style: italic;
-            color: #6b421c;
-        }
-
-        .action-section {
-            margin-top: 10px;
-            margin-bottom: 30px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            opacity: 0;
-            transform: translateY(15px);
-            transition: all 0.8s ease 0.8s;
-        }
-
-        .extra-final-message-container.visible ~ .action-section,
-        .action-section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .save-btn {
-            background-color: #e06d78;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            font-family: 'Playfair Display', Georgia, serif;
             font-size: 0.95rem;
+            color: #6b421c;
             font-style: italic;
-            letter-spacing: 1px;
-            border-radius: 25px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(224, 109, 120, 0.3);
-            transition: all 0.3s ease;
         }
 
-        .save-btn:hover {
-            background-color: #cc5b66;
-            transform: scale(1.05);
-            box-shadow: 0 6px 20px rgba(224, 109, 120, 0.4);
+        /* --- VISOR EMERGENTE (LIGHTBOX) PARA AMPLIAR LA FOTO --- */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            cursor: zoom-out;
+            animation: aparecerSuave 0.25s ease;
         }
 
-        .signature {
-            font-size: 0.85rem;
-            letter-spacing: 3px;
-            color: #b59b9e;
-            text-transform: uppercase;
-            font-weight: 600;
+        .lightbox-overlay.activo {
+            display: flex;
         }
 
-        .confetti-container {
+        .lightbox-overlay img {
+            max-width: 95vw;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            border: 4px solid #ffffff;
+        }
+
+        @keyframes aparecerSuave {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* --- LLUVIA DE ESTRELLAS --- */
+        .stars-container {
             position: fixed;
             top: 0;
             left: 0;
@@ -508,25 +498,28 @@
             pointer-events: none;
             overflow: hidden;
             z-index: 999;
-            display: none;
         }
 
-        .confetti-container.active {
-            display: block;
+        .star-particle {
+            position: fixed;
+            top: -30px;
+            user-select: none;
+            will-change: transform, opacity;
+            animation: caerEstrella linear forwards;
         }
 
-        .confetti {
-            position: absolute;
-            top: -20px;
-            width: 10px;
-            height: 15px;
-            opacity: 0.8;
-            animation: fall linear forwards;
-        }
-
-        @keyframes fall {
-            0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
-            100% { transform: translateY(105vh) rotate(720deg) translateX(50px); opacity: 0; }
+        @keyframes caerEstrella {
+            0% {
+                transform: translateY(-30px) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) scale(1);
+                opacity: 0;
+            }
         }
 
         .hidden {
@@ -542,46 +535,26 @@
     <!-- Barra flotante superior para controlar la música -->
     <div class="music-bar" id="musicBar" onclick="toggleMusica()">
         <span id="musicIcon">🔇</span>
-        <span id="musicText">Toca para escuchar una bella canción 🎶</span>
+        <span id="musicText">Toca aquí para empezar la fiesta... 🎶</span>
     </div>
 
-    <!-- Contenedor para la lluvia de papelillos -->
-    <div class="confetti-container" id="confettiContainer"></div>
+    <!-- Contenedor para la lluvia de estrellas -->
+    <div class="stars-container" id="starsContainer"></div>
 
     <div class="album-container">
         
         <!-- Textos superiores -->
         <div class="header-texts">
-            <h2 class="main-phrase" id="fraseTexto">Te amo esposa bella, feliz cumpleaños!</h2>
-            <p class="sub-date">12 de octubre</p>
+            <h2 class="main-phrase" id="fraseTexto">FeLiZ cUmPlEaÑoS KpOpEr!</h2>
         </div>
 
-        <!-- Marco estilo Polaroid (Carrusel con las 6 fotos) -->
+        <!-- Marco estilo Polaroid -->
         <div class="polaroid-frame">
             <div class="carousel" id="photoCarousel">
-                <!-- Foto 1 -->
                 <div class="carousel-slide">
-                    <img src="img/foto1.jpeg" alt="Recuerdo 1" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x375/f0eae1/888?text=Añade+tu+foto+1';">
-                </div>
-                <!-- Foto 2 -->
-                <div class="carousel-slide">
-                    <img src="img/foto2.jpeg" alt="Recuerdo 2" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x375/f0eae1/888?text=Añade+tu+foto+2';">
-                </div>
-                <!-- Foto 3 -->
-                <div class="carousel-slide">
-                    <img src="img/foto3.jpeg" alt="Recuerdo 3" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x375/f0eae1/888?text=Añade+tu+foto+3';">
-                </div>
-                <!-- Foto 4 -->
-                <div class="carousel-slide">
-                    <img src="img/foto4.jpeg" alt="Recuerdo 4" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x375/f0eae1/888?text=Añade+tu+foto+4';">
-                </div>
-                <!-- Foto 5 -->
-                <div class="carousel-slide">
-                    <img src="img/foto5.jpeg" alt="Recuerdo 5" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x375/f0eae1/888?text=Añade+tu+foto+5';">
-                </div>
-                <!-- Foto 6 (Última foto) -->
-                <div class="carousel-slide">
-                    <img src="img/foto6.jpeg" alt="Recuerdo 6" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x375/f0eae1/888?text=Añade+tu+foto+6';">
+                    <video src="VideoFinal.mp4" controls autoplay muted loop playsinline>
+                        Tu navegador no soporta la reproducción de video.
+                    </video>
                 </div>
             </div>
 
@@ -589,21 +562,15 @@
             <div class="polaroid-footer">
                 <div class="dots-container" id="dotsContainer">
                     <div class="dot active"></div>
-                    <div class="dot"></div>
-                    <div class="dot"></div>
-                    <div class="dot"></div>
-                    <div class="dot"></div>
-                    <div class="dot"></div>
                 </div>
                 <div class="polaroid-decoration">
-                    <span class="decoration-line">✨ 🪅 ✨</span>
+                    <span class="decoration-line">✨ ✨  ✨ ✨ ✨ ✨</span>
                 </div>
             </div>
         </div>
 
-        <!-- Brindis con botella y copa en los extremos + animación de choque y fuegos artificiales -->
+        <!-- Brindis con tarta y celebración -->
         <div class="final-closing" id="brindisSection">
-            <!-- Destellos de fuegos artificiales al chocar -->
             <div class="sparkles">
                 <span class="sparkle-particle sp1">✨</span>
                 <span class="sparkle-particle sp2">💥</span>
@@ -611,19 +578,19 @@
             </div>
             
             <div class="glasses-container">
-                <span class="glass-left">🍾</span>
-                <span class="glass-right">🥂</span>
+                <span class="cake-left">🎂</span>
+                <span class="party-right">🥳</span>
             </div>
-            <p class="final-phrase">Por todos tus cumpleaños, juntos!</p>
+            <p class="final-phrase">Vamos a celebrar!</p>
         </div>
 
         <!-- SECCIÓN INTERACTIVA: SOBRE / CARTA -->
         <div class="interactive-section">
             
-            <!-- Sobre cerrado con sello G V -->
+            <!-- Sobre cerrado con sello A T -->
             <div class="envelope-card" id="envelopeCard" onclick="abrirCarta()">
                 <div class="wax-seal">
-                    <span>G V</span>
+                    <span>A T</span>
                 </div>
                 <p class="envelope-text">Hay algo escrito para ti...</p>
             </div>
@@ -633,41 +600,35 @@
                 <div class="letter-header-emojis">🎈 🎂 🎈</div>
                 
                 <div class="letter-text">
-                    <p>Llegaste a mi vida y cambiaste todo.</p><br>
-                    <p>Soy el hombre más afortunado por tenerte a mí lado y celebrar cada día de tu vida juntos.</p><br>
-                    <p>En este momento, quiero que sepas lo mucho que te amo y cuánto aprecio tener la oportunidad de vivir estos momentos contigo.</p><br>
-                    <p>Porque sé que cada día la vida te seguirá mostrando que no hay nadie más especial que <b>TÚ</b>.</p>
+                    <p>Invitación de cumpleaños...</p><br>
+                    <p>Albita, para adelantar tu cumpleaños Giselle y Oscar quieren invitarte a una cena genial</p><br>
+                    <p>Vamos al GO!SHUSHI para disfrutar de una super comida</p><br>
+                    <p>El jueves 17 de dicienbre por la noche. Todos están invitados!!!.</p>
                 </div>
 
                 <div class="letter-footer-note">
-                    <p>Cada año tuyo es un capítulo nuevo,<br>y pienso estar en todos.</p>
+                    <p>Por un año más de alegría,<br>comencemos en cumple desde ya!</p>
                 </div>
             </div>
 
         </div>
 
-        <!-- Marco de madera para la FOTO 7 -->
+        <!-- Marco de madera para la FOTO 7 (clic para ampliar / volver a su sitio) -->
         <div class="wooden-frame-container" id="woodenFrame">
             <div class="wooden-border">
                 <img src="img/foto7.jpeg" alt="Recuerdo Especial" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x375/f0eae1/888?text=Añade+tu+foto7.jpeg';">
             </div>
-            <div class="wooden-caption">Nuestro instante favorito</div>
-        </div>
-
-        <!-- Mensaje extra final -->
-        <div class="extra-final-message-container" id="extraMessage">
-            <p class="extra-final-message">Gracias por compartir tu vida conmigo.</p>
-        </div>
-
-        <!-- BOTÓN DE GUARDAR Y FIRMA -->
-        <div class="action-section" id="actionSection">
-            <button class="save-btn" onclick="guardarMomento()">Guardar este momento</button>
-            <div class="signature">Hecho con amor</div>
+            <div class="wooden-caption">Tenemos que tomar esta foto  🥳</div>
         </div>
 
     </div>
 
-   <script>
+    <!-- Visor emergente para agrandar la foto al clicar -->
+    <div class="lightbox-overlay" id="lightboxOverlay" onclick="cerrarFotoGrande()">
+        <img id="lightboxImg" src="" alt="Foto ampliada">
+    </div>
+
+    <script>
         const carousel = document.getElementById('photoCarousel');
         const dots = document.querySelectorAll('.dot');
         const brindisSection = document.getElementById('brindisSection');
@@ -694,7 +655,6 @@
 
         // --- ABRIR CARTA SIN APAGAR LA MÚSICA ---
         function abrirCarta() {
-            // Si el usuario abre la carta y la música estaba apagada, la encendemos por él.
             audioFondo.play().then(() => {
                 reproduciendo = true;
                 const musicText = document.getElementById('musicText');
@@ -707,40 +667,83 @@
                 console.log("El navegador requiere interacción previa para el audio", error);
             });
 
-            // Animación para desplegar la carta y el resto de elementos
             document.getElementById('envelopeCard').classList.add('hidden');
             setTimeout(() => {
                 document.getElementById('letterContent').classList.add('visible');
                 setTimeout(() => {
                     document.getElementById('woodenFrame').classList.add('visible');
-                    setTimeout(() => {
-                        document.getElementById('extraMessage').classList.add('visible');
-                        document.getElementById('actionSection').classList.add('visible');
-                    }, 400);
                 }, 300);
             }, 200);
         }
 
-        function guardarMomento() {
-            alert('¡Momento guardado en el corazón (y listo para recordar)! ✨');
+        // --- AMPLIAR Y REDUCIR FOTO AL HACER CLIC ---
+        document.querySelectorAll('.wooden-border img').forEach((imagen) => {
+            imagen.addEventListener('click', (evento) => {
+                evento.stopPropagation();
+                const overlay = document.getElementById('lightboxOverlay');
+                const lightboxImg = document.getElementById('lightboxImg');
+
+                lightboxImg.src = imagen.src;
+                overlay.classList.add('activo');
+            });
+        });
+
+        function cerrarFotoGrande() {
+            document.getElementById('lightboxOverlay').classList.remove('activo');
         }
 
-        // Lluvia de confeti
-        let confettiTriggered = false;
+        // --- LLUVIA DE ESTRELLAS AL LLEGAR AL FINAL ---
+        function lanzarLluviaEstrellas(duracionMs = 10000) {
+            const container = document.getElementById('starsContainer');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            const colores = ['#e06d78', '#f4b41a', '#5b8fb9', '#7fb069', '#9b6b9e', '#e88d5a'];
+            const simbolos = ['★', '✦', '✧'];
+
+            const intervalo = setInterval(() => {
+                const estrella = document.createElement('span');
+                estrella.className = 'star-particle';
+                estrella.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+
+                const tamanoPx = Math.floor(Math.random() * 14) + 14;
+                const izquierdaPct = Math.random() * 100;
+                const duracionCaida = (Math.random() * 2 + 2.5).toFixed(2);
+                const color = colores[Math.floor(Math.random() * colores.length)];
+
+                estrella.style.left = `${izquierdaPct}%`;
+                estrella.style.fontSize = `${tamanoPx}px`;
+                estrella.style.color = color;
+                estrella.style.animationDuration = `${duracionCaida}s`;
+
+                container.appendChild(estrella);
+
+                setTimeout(() => {
+                    estrella.remove();
+                }, parseFloat(duracionCaida) * 1000 + 200);
+            }, 120);
+
+            setTimeout(() => {
+                clearInterval(intervalo);
+                setTimeout(() => {
+                    container.innerHTML = '';
+                }, 4600);
+            }, duracionMs);
+        }
+
+        let lluviaActivada = false;
+
         window.addEventListener('scroll', () => {
-            if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 100) && !confettiTriggered) {
-                confettiTriggered = true;
-                const container = document.getElementById('confettiContainer');
-                container.classList.add('active');
-                const colors = ['#e06d78', '#f3edd8', '#d43b4c', '#d1c5bc', '#8B5A2B'];
-                for (let i = 0; i < 50; i++) {
-                    const c = document.createElement('div');
-                    c.classList.add('confetti');
-                    c.style.left = Math.random() * 100 + 'vw';
-                    c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                    c.style.animationDuration = (Math.random() * 3 + 2) + 's';
-                    container.appendChild(c);
-                }
+            if (lluviaActivada) return;
+
+            const scrollActual = window.innerHeight + window.scrollY;
+            const alturaTotal = document.documentElement.scrollHeight;
+
+            if (scrollActual >= alturaTotal - 20) {
+                lluviaActivada = true;
+                lanzarLluviaEstrellas(10000);
+                setTimeout(() => { lluviaActivada = false; }, 10500);
             }
         });
 
@@ -756,7 +759,7 @@
             if (!reproduciendo) {
                 audioFondo.play().then(() => {
                     reproduciendo = true;
-                    musicText.innerText = "Eres perfecta 🎶";
+                    musicText.innerText = " Power Trip 🎶";
                     musicIcon.innerText = "🔊";
                     musicBar.style.backgroundColor = "#e6dcbe";
                 }).catch(error => {
