@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para ti</title>
-    <!-- Fuente clásica Playfair Display -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <!-- Fuente juvenil redondeada estilo juego -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -15,59 +15,54 @@
         }
 
         body {
-    /* Mantiene el color nácar mientras carga la imagen */
-    background-color: #fcf9f5; 
-    
-    /* Cambia .jpg por la extensión real de tu archivo (.png, .webp, etc.) */
-    
-    background-image: linear-gradient(rgba(252, 249, 245, 0.7), rgba(252, 249, 245, 0.7)), url('ilove.jpg');
-    
-    /* Hace que la foto cubra toda la pantalla sin deformarse */
-    background-size: contain;
-    
-    /* Centra la imagen en la pantalla */
-    background-position: center; 
-    
-    /* Evita que la imagen se repita como mosaico */
-    background-repeat: no-repeat; 
-
-    color: #4a4a4a;
-    font-family: 'Playfair Display', Georgia, serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    overflow: hidden;
-    text-align: center;
-}
+            background-color: #fcf9f5;
+            background-image: linear-gradient(rgba(252, 249, 245, 0.7), rgba(252, 249, 245, 0.7)), url('ilove.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #4a4a4a;
+            font-family: 'Fredoka', 'Trebuchet MS', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+        }
 
         .welcome-container {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-            width: 100%;
+            padding: 30px 20px;
+            width: 90%;
             max-width: 400px;
+            background-color: rgba(252, 249, 245, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
         }
 
         .name {
             font-size: 2.5rem;
-            font-weight: 500;
-            letter-spacing: 2px;
-            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
             color: #8c5a45;
+            display: inline-block;
+            transform: skewX(-10deg);
         }
 
         .instruction {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-            min-height: 60px;
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+            min-height: 55px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #8c5a45;
-            padding: 0 15px;
+            padding: 0 10px;
         }
 
         .gift-button {
@@ -100,19 +95,13 @@
             75% { transform: rotate(0deg) scale(1); }
         }
 
-        @keyframes latido {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.15); }
-            100% { transform: scale(1); }
-        }
-
         /* --- CONTENEDOR DE CARGA (BARRA + NÚMERO) --- */
         .progress-area {
             width: 80%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px; /* Espacio entre la barra y el porcentaje */
+            gap: 10px;
         }
 
         .progress-wrapper {
@@ -121,7 +110,7 @@
             background-color: #e0e0e0;
             border-radius: 10px;
             overflow: hidden;
-            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
         }
 
         .progress-bar {
@@ -138,28 +127,20 @@
             color: #8c5a45;
             letter-spacing: 1px;
         }
-        /* ------------------------------------------- */
 
         .unlocked-message {
             display: none;
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             color: #8c5a45;
-            font-weight: bold;
-            animation: fadeIn 1s forwards;
-            margin-top: 30px;
+            font-weight: 700;
+            animation: fadeIn 0.8s forwards;
+            margin-top: 20px;
         }
-.welcome-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 30px 20px;
-    width: 90%;
-    max-width: 400px;
-    background-color: rgba(252, 249, 245, 0.85); /* Fondo nácar semitransparente */
-    border-radius: 20px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
+
+        .unlocked-message.visible {
+            display: block;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -173,8 +154,8 @@
 
         <p class="instruction" id="textoInstruccion">Toca el regalo para descubrir algo especial...</p>
 
-        <button class="gift-button" id="giftBtn" onclick="incrementarProgreso()">
-            <div class="gift">🎁</div>
+        <button class="gift-button" id="giftBtn" type="button" onclick="incrementarProgreso()">
+            <span class="gift" id="giftIcon">🎁</span>
         </button>
 
         <!-- Área conjunta de la barra y el número -->
@@ -186,12 +167,13 @@
         </div>
 
         <p class="unlocked-message" id="finalMessage">
-            ¡Regalo abierto! 🎁<br>Desliza hacia abajo...
+            ¡Regalo abierto! 🎉<br>Entrando a tu sorpresa...
         </p>
+    </div>
 
     <script>
         let progreso = 0;
-        
+
         const frases = [
             { hasta: 15, texto: "Toca el regalo..." },
             { hasta: 40, texto: "Se está aflojando el lazo, sigue así ✨" },
@@ -201,32 +183,30 @@
         ];
 
         function incrementarProgreso() {
-            if (progreso < 100) {
-                progreso += 10;
-                if (progreso > 100) progreso = 100;
+            if (progreso >= 100) return;
 
-                // Actualizar la barra de carga
-                document.getElementById('progressBar').style.width = progreso + '%';
-                
-                // Actualizar el número del porcentaje
-                document.getElementById('percentageText').innerText = progreso + '%';
+            progreso = Math.min(100, progreso + 10);
 
-                for (let i = 0; i < frases.length; i++) {
-                    if (progreso <= frases[i].hasta) {
-                        document.getElementById('textoInstruccion').innerText = frases[i].texto;
-                        break;
-                    }
-                }
+            document.getElementById('progressBar').style.width = progreso + '%';
+            document.getElementById('percentageText').innerText = progreso + '%';
 
-            if (progreso === 100) {
-                setTimeout(() => {
-                // Redirige automáticamente a la página de recuerdos
-                window.location.href = "recuerdos.html";
-                }, 1500); // Pequeña pausa para que alcance a ver el 100%
-}
+            for (let i = 0; i < frases.length; i++) {
+                if (progreso <= frases[i].hasta) {
+                    document.getElementById('textoInstruccion').innerText = frases[i].texto;
+                    break;
                 }
             }
-        
+
+            if (progreso === 100) {
+                document.getElementById('giftIcon').innerText = "🎉";
+                document.getElementById('giftBtn').disabled = true;
+                document.getElementById('finalMessage').classList.add('visible');
+
+                setTimeout(() => {
+                    window.location.href = "recuerdos.html";
+                }, 1500);
+            }
+        }
     </script>
 
 </body>
