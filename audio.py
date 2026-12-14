@@ -1,21 +1,27 @@
 import yt_dlp
 
 
-def descargar_mp4_sin_audio(url_youtube, nombre_salida="video_sin_audio"):
+def descargar_audio_mp3(url_youtube, nombre_salida="audio_descargado", bitrate="192"):
     opciones = {
-        # Prioriza video en formato MP4 (H.264/AVC) sin pista de audio;
-        # si no está disponible, toma el mejor video disponible sin audio
-        "format": "bestvideo[ext=mp4]/bestvideo",
-        "merge_output_format": "mp4",
+        # Descarga la mejor pista de audio disponible
+        "format": "bestaudio/best",
+        # Extrae y convierte el audio a MP3 usando ffmpeg
+        "postprocessors": [
+            {
+                "key": "FFmpegExtractAudio",
+                "preferredcodec": "mp3",
+                "preferredquality": bitrate,
+            }
+        ],
         "outtmpl": f"{nombre_salida}.%(ext)s",
     }
 
-    print(f"Descargando video sin audio de: {url_youtube}...")
+    print(f"Descargando audio de: {url_youtube}...")
     with yt_dlp.YoutubeDL(opciones) as ydl:
         ydl.download([url_youtube])
-    print(f"¡Listo! Archivo guardado como {nombre_salida}.mp4")
+    print(f"¡Listo! Archivo guardado como {nombre_salida}.mp3")
 
 
 if __name__ == "__main__":
-    url = "https://www.youtube.com/shorts/mZx1oqk6fRY"
-    descargar_mp4_sin_audio(url, "video_sin_audio")
+    url = "https://www.youtube.com/watch?v=jWQx2f-CErU"
+    descargar_audio_mp3(url, "audio_descargado")
